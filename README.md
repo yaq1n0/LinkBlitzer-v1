@@ -52,6 +52,16 @@ The development server at `http://localhost:3000` includes:
 - **Modular Architecture**: Clean separation of concerns
 - **Zero Runtime Cost**: Compiles to optimized vanilla JavaScript
 
+### Deploy
+
+The site is served as static assets by a Cloudflare Worker (`linkblitzer`), configured in `wrangler.jsonc`. The Worker serves the Vite build output in `dist/`.
+
+- **Production:** every push to `main` is built and deployed by Cloudflare Workers Builds.
+- **Previews:** pushes to any other branch (e.g. PR branches) are built and uploaded as a preview version with its own preview URL.
+- **Manual fallback:** `npm run deploy` builds and deploys from your machine (needs `wrangler login`).
+
+`linkblitzer.com` and `www.linkblitzer.com` are attached to the Worker as custom domains; `www` redirects to the main domain.
+
 ## How It Works
 
 ### Smart Popup Management
