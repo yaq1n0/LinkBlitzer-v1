@@ -4,6 +4,7 @@ node_modules/
 # Build artifacts
 dist/
 publish/
+.wrangler/
 
 # Environment files
 .env
